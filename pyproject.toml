@@ -22,7 +22,11 @@ fmd = "fmd.app:cli_entrypoint"
 package = true
 
 [tool.uv.sources]
-frappe-manager = { git = "https://github.com/rtcamp/frappe-manager.git", rev = "develop" }
+# Pinned to a COMMIT, not `develop`: fmx 1.0.0 merged into frappe-manager develop on
+# 10 December 2026 (1fa6945) and moved typer to >=0.29, which cannot resolve against this
+# project's >=0.27.2,<0.28.0 -- every deploy workflow failed to install. 1d42f4df is that
+# branch's last commit before the merge, and the one the last green deploy resolved.
+frappe-manager = { git = "https://github.com/rtcamp/frappe-manager.git", rev = "1d42f4df5454981770da9374a254fe8e9a7a9275" }
 mike = { git = "https://github.com/squidfunk/mike.git" }
 
 [dependency-groups]
