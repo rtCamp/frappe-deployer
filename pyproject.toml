@@ -22,7 +22,13 @@ fmd = "fmd.app:cli_entrypoint"
 package = true
 
 [tool.uv.sources]
-frappe-manager = { git = "https://github.com/rtcamp/frappe-manager.git", rev = "develop" }
+# Pinned to a COMMIT, not `develop`: rtCamp/Frappe-Manager#545 merged the 1.0.0 cycle into that
+# branch on 10 December 2026, which renames the command to fmx, moves benches from
+# ~/frappe/sites to ~/frappe/benches, drops every FM_ environment variable for FMX_, and raises
+# the floor to Python 3.13. Tracking the branch would have taken all of that silently, mid-run.
+# 1d42f4df is develop's last commit before that merge. Raise this deliberately, once fmd has
+# been taught the new names, never by moving it back to a branch.
+frappe-manager = { git = "https://github.com/rtcamp/frappe-manager.git", rev = "1d42f4df5454981770da9374a254fe8e9a7a9275" }
 mike = { git = "https://github.com/squidfunk/mike.git" }
 
 [dependency-groups]
